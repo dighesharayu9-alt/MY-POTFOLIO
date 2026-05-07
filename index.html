@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sharayu Dighe - Portfolio</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #0d1b2a;
+      color: #e0e0e0;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      background-color: #1b2a4a;
+      padding: 18px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 3px solid #00bcd4;
+    }
+
+    .logo {
+      font-size: 24px;
+      color: #ffffff;
+      font-weight: bold;
+    }
+
+    .logo span {
+      color: #00bcd4;
+    }
+
+    nav a {
+      color: #ccc;
+      text-decoration: none;
+      font-weight: bold;
+      margin-left: 25px;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: #00bcd4;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(135deg, #0d1b2a, #1b3a5c);
+      padding: 100px 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    .hero-text p.subtitle {
+      color: #00bcd4;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .hero-text h1 {
+      font-size: 48px;
+      color: #ffffff;
+      margin-bottom: 15px;
+    }
+
+    .hero-text h1 span {
+      color: #ff6b6b;
+    }
+
+    .hero-text p.desc {
+      font-size: 17px;
+      color: #ffffff;
+      max-width: 450px;
+      line-height: 1.7;
+    }
+
+    .hero-buttons {
+      margin-top: 25px;
+      display: flex;
+      gap: 15px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+      color: #fff;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      border: 2px solid #00bcd4;
+      color: #00bcd4;
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      background: transparent;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.85;
+    }
+
+    .btn-secondary:hover {
+      background: #00bcd4;
+      color: #0d1b2a;
+    }
+
+    .profile-img {
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      border: 5px solid #00bcd4;
+      object-fit: cover;
+      box-shadow: 0 0 30px rgba(0, 188, 212, 0.3);
+    }
+
+    /* ===== COMMON ===== */
+    .section-title {
+      font-size: 32px;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .title-line {
+      width: 50px;
+      height: 4px;
+      background: linear-gradient(90deg, #ff6b6b, #00bcd4);
+      border-radius: 2px;
+      margin-bottom: 30px;
+    }
+
+    /* ===== ABOUT ===== */
+    .about {
+      background-color: #132238;
+      padding: 80px 40px;
+    }
+
+    .about-content {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .about p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #b0bec5;
+      margin-bottom: 15px;
+    }
+
+    .highlight {
+      color: #00bcd4;
+      font-weight: bold;
+    }
+
+    .score {
+      color: #ff6b6b;
+      font-weight: bold;
+    }
+
+    /* ===== EDUCATION ===== */
+    .education {
+      background-color: #0d1b2a;
+      padding: 80px 40px;
+    }
+
+    .edu-container {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .edu-item {
+      background: linear-gradient(135deg, #1b2a4a, #132238);
+      border-left: 4px solid #00bcd4;
+      padding: 20px 25px;
+      margin-bottom: 20px;
+      border-radius: 0 10px 10px 0;
+    }
+
+    .edu-year {
+      color: #ff6b6b;
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .edu-degree {
+      font-size: 18px;
+      font-weight: bold;
+      color: #ffffff;
+      margin: 6px 0 4px;
+    }
+
+    .edu-school {
+      color: #90a4ae;
+      font-size: 14px;
+    }
+
+    .edu-badge {
+      display: inline-block;
+      margin-top: 10px;
+      background: rgba(0, 188, 212, 0.15);
+      color: #00bcd4;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    /* ===== SKILLS ===== */
+    .skills {
+      background-color: #132238;
+      padding: 80px 40px;
+    }
+
+    .skills-grid {
+      max-width: 700px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .skill-card {
+      background: linear-gradient(145deg, #1b2a4a, #0d1b2a);
+      border: 1px solid #1e3a5f;
+      padding: 25px;
+      border-radius: 12px;
+      transition: 0.3s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-5px);
+      border-color: #00bcd4;
+    }
+
+    .skill-icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .skill-card h3 {
+      color: #ffffff;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .skill-card p {
+      color: #90a4ae;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* ===== CERTIFICATES ===== */
+    .certificates {
+      background-color: #0d1b2a;
+      padding: 80px 40px;
+    }
+
+    .cert-container {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .cert-card {
+      display: block;
+      background: linear-gradient(145deg, #1b2a4a, #132238);
+      border: 1px solid #1e3a5f;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .cert-card h3 {
+      color: #ffffff;
+      margin-bottom: 5px;
+    }
+
+    .cert-card p {
+      color: #90a4ae;
+      font-size: 13px;
+    }
+
+    .cert-card:hover {
+      transform: translateY(-5px);
+      border-color: #00bcd4;
+    }
+
+    /* ===== PROJECTS ===== */
+    .projects {
+      background-color: #132238;
+      padding: 80px 40px;
+    }
+
+    .projects-container {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .project-card {
+      background: linear-gradient(145deg, #1b2a4a, #0d1b2a);
+      border: 1px solid #1e3a5f;
+      padding: 25px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      transition: 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: #00bcd4;
+    }
+
+    .project-card h3 {
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .project-card p {
+      color: #90a4ae;
+      line-height: 1.6;
+    }
+
+    .project-tag {
+      display: inline-block;
+      margin-top: 10px;
+      background: rgba(255, 107, 107, 0.15);
+      color: #ff6b6b;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact {
+      background-color: #0d1b2a;
+      padding: 80px 40px;
+      text-align: center;
+    }
+
+    .subtitle-text {
+      color: #90a4ae;
+      margin-bottom: 35px;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .contact-card {
+      background: linear-gradient(145deg, #1b2a4a, #132238);
+      border: 1px solid #1e3a5f;
+      padding: 18px 30px;
+      border-radius: 12px;
+      color: #ffffff;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .contact-card:hover {
+      border-color: #ff6b6b;
+      transform: translateY(-3px);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background-color: #1b2a4a;
+      text-align: center;
+      padding: 25px;
+      color: #607d8b;
+      font-size: 13px;
+      border-top: 3px solid #00bcd4;
+    }
+
+    footer span {
+      color: #ff6b6b;
+    }
+
+    @media(max-width: 768px) {
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .hero-text h1 {
+        font-size: 36px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">Sharayu<span>.</span></div>
+
+    <div>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+
+    <div class="hero-text">
+      <p class="subtitle">Computer Science & Data Science</p>
+
+      <h1>Hi, I'm <span>Sharayu Dighe</span></h1>
+
+      <p class="desc">
+        First-year engineering student at MIT Academy of Engineering,
+        passionate about data science, programming,
+        and building impactful solutions.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#contact" class="btn-primary">Get in Touch</a>
+        <a href="#about" class="btn-secondary">Learn More</a>
+      </div>
+    </div>
+
+    <img src="WhatsApp Image 2026-05-07 at 1.46.37 PM(1)(1).jpeg" alt="Sharayu Dighe" class="profile-img">
+
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+
+    <div class="about-content">
+
+      <h2 class="section-title">About Me</h2>
+
+      <div class="title-line"></div>
+
+      <p>
+        I'm <span class="highlight">Sharayu Vijay Dighe</span>,
+        a first-year B.Tech student in Computer Science and Engineering
+        with specialization in Data Science at MIT Academy of Engineering, Alandi.
+      </p>
+
+      <p>
+        I scored <span class="score">96.20%</span> in SSC,
+        <span class="score">89.20%</span> in HSC,
+        and secured <span class="score">95.42 percentile</span> in MHT CET.
+      </p>
+
+      <p>
+        I am currently learning programming, data analysis,
+        and web development while building academic projects.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="education" id="education">
+
+    <div class="edu-container">
+
+      <h2 class="section-title">Education</h2>
+
+      <div class="title-line"></div>
+
+      <div class="edu-item">
+        <p class="edu-year">2025 – Present</p>
+        <p class="edu-degree">B.Tech — Computer Science & Engineering (Data Science)</p>
+        <p class="edu-school">MIT Academy of Engineering, Alandi</p>
+        <span class="edu-badge">MHT CET: 95.42 Percentile</span>
+      </div>
+
+      <div class="edu-item">
+        <p class="edu-year">2024</p>
+        <p class="edu-degree">HSC (12th Boards)</p>
+        <p class="edu-school">Shramik College, Sangamner</p>
+        <span class="edu-badge">89.20%</span>
+      </div>
+
+      <div class="edu-item">
+        <p class="edu-year">2022</p>
+        <p class="edu-degree">SSC (10th Boards)</p>
+        <p class="edu-school">Shukleshwar Vidyalaya, Sukewadi</p>
+        <span class="edu-badge">96.20%</span>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SKILLS -->
+  <section class="skills" id="skills">
+
+    <div style="max-width:700px; margin:0 auto;">
+      <h2 class="section-title">Skills</h2>
+      <div class="title-line"></div>
+    </div>
+
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <div class="skill-icon">💻</div>
+        <h3>C Programming</h3>
+        <p>Structured programming and problem solving</p>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">🐍</div>
+        <h3>Python</h3>
+        <p>Data handling and scripting</p>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">🗄️</div>
+        <h3>SQL</h3>
+        <p>Database querying and management</p>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">📊</div>
+        <h3>Tableau</h3>
+        <p>Data visualization and dashboards</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CERTIFICATES -->
+  <section class="certificates" id="certificates">
+
+    <div style="max-width:700px; margin:0 auto;">
+      <h2 class="section-title">Certificates</h2>
+      <div class="title-line"></div>
+    </div>
+
+    <div class="cert-container">
+
+      <a href="IBMDesign20260317-33-zsocuy (2).pdf" target="_blank" class="cert-card">
+        <h3>📜 IBM Certificate</h3>
+        <p>Click to view</p>
+      </a>
+
+      <a href="certificate-q93y3egcc2zq-1775619761 (1).pdf" target="_blank" class="cert-card">
+        <h3>📜 Cloud 101</h3>
+        <p>Click to view</p>
+      </a>
+
+      <a href="DOC-20260408-WA0000. (2).pdf" target="_blank" class="cert-card">
+        <h3>📜 AI Fluency Framework & Foundation</h3>
+        <p>Click to view</p>
+      </a>
+
+      <a href="DOC-20260408-WA0001..pdf" target="_blank" class="cert-card">
+        <h3>📜 AI Fluency for Students</h3>
+        <p>Click to view</p>
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="projects" id="projects">
+
+    <div style="max-width:700px; margin:0 auto;">
+      <h2 class="section-title">Projects</h2>
+      <div class="title-line"></div>
+    </div>
+
+    <div class="projects-container">
+
+      <div class="project-card">
+        <h3>🔐 Electronic Lock System</h3>
+        <p>
+          Developed a secure electronic lock system
+          using hardware components and programming logic.
+        </p>
+        <span class="project-tag">Hardware + Programming</span>
+      </div>
+
+      <div class="project-card">
+        <h3>🔎 Lost & Found Website</h3>
+        <p>
+          Built during AI in Action Hackathon
+          to help users report and find lost items.
+        </p>
+        <span class="project-tag">Web Development</span>
+      </div>
+
+      <div class="project-card">
+        <h3>🧩 Chemical Equation Puzzle Board</h3>
+        <p>
+          Designed for visually impaired students
+          to understand chemical reactions using tactile learning methods.
+        </p>
+        <span class="project-tag">Accessibility + Education</span>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+
+    <h2 class="section-title">Get in Touch</h2>
+
+    <div class="title-line" style="margin:auto auto 20px;"></div>
+
+    <p class="subtitle-text">
+      I'm always open to opportunities and conversations!
+    </p>
+
+    <div class="contact-links">
+
+      <a href="mailto:sharayudighe@example.com" class="contact-card">
+        ✉️ Email
+      </a>
+
+      <a href="tel:+910000000000" class="contact-card">
+        📞 Phone
+      </a>
+
+      <a href="https://linkedin.com" target="_blank" class="contact-card">
+        🔗 LinkedIn
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2025 Sharayu Dighe | Made with <span>❤</span>
+  </footer>
+
+</body>
+</html>
